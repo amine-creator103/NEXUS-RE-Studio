@@ -10,7 +10,7 @@
 - [Installation and validation notes](legacy/tkinter-alpha/packages/README.md)
 - [Unit and GUI smoke test results](legacy/tkinter-alpha/TEST_REPORT.txt)
 
-This archived prototype provides read-only ELF/PE metadata inspection, hex previews, ASCII strings, ZIP listing and optional objdump disassembly. It does not provide a decompiler, Ghidra/REA integration, AI, project database or Pro edition. Seven unit tests and a Linux GUI smoke test passed. It is not production-ready and should not be used for untrusted binaries outside an isolated environment. Windows and macOS native builds have been configured and their validation is in progress; neither platform is yet verified.
+This archived prototype provides read-only ELF/PE metadata inspection, hex previews, ASCII strings, ZIP listing and optional objdump disassembly. It does not provide a decompiler, Ghidra/REA integration, AI, project database or Pro edition. Seven unit tests and a Linux GUI smoke test passed. It is not production-ready and should not be used for untrusted binaries outside an isolated environment. Linux and Windows are the release targets. Windows native packaging is configured; validation is pending.
 
 ## Current PySide6 development target
 
@@ -37,8 +37,8 @@ Public repository visibility does not grant an open-source license. Full applica
 
 ## Native development packages
 
-- [Windows and macOS build infrastructure](legacy/tkinter-alpha/packaging/README.md)
-- [Native build and validation workflow](https://github.com/amine-creator103/NEXUS-RE-Studio/actions/runs/47623703562)
+- [Windows build infrastructure](legacy/tkinter-alpha/packaging/README.md)
+- [Windows build and validation workflow](.github/workflows/legacy-native-packages.yml)
 - [Release management](https://github.com/amine-creator103/NEXUS-RE-Studio/releases)
 
-Windows x64 portable ZIP and Setup.exe, and macOS Intel/Apple Silicon app ZIP, DMG and PKG are build targets, not yet verified downloads. The draft-only workflow must pass before attaching these assets. Native packages are development builds without production signing/notarization approval. See [security review](docs/LEGACY_SECURITY_REVIEW.md).
+Windows x64 portable ZIP and Setup.exe are build targets, not yet verified downloads. The draft-only workflow must pass before attaching these assets. Native packages are development builds without production signing approval. See [security review](docs/LEGACY_SECURITY_REVIEW.md).
