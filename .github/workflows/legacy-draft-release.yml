@@ -1,0 +1,53 @@
+# Owner-authorized draft creation for the already validated legacy artifact.
+# Never publish a release automatically and never overwrite an existing release.
+name: Prepare legacy draft prerelease
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/legacy-draft-release.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legacy-alpha-draft-release
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.repository == 'amine-creator103/NEXUS-RE-Studio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify release assets against known checksum
+        working-directory: legacy/tkinter-alpha/packages
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          printf '%s  %s\n' 'c52d4fafc6a25d72c2a11445daa0382c3ead9d2622b3ff71a6f5e86c38ede615' 'NEXUS-legacy-tkinter-0.1.0-alpha-linux.run' | sha256sum -c -
+      - name: Create draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: amine-creator103/NEXUS-RE-Studio
+        run: |
+          set -eu
+          tag=v0.1.0-alpha-legacy
+          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo 'Release already exists; leaving it unchanged.'
+            exit 0
+          fi
+          gh release create "$tag" \
+            --repo "$GH_REPO" \
+            --target 2b549da3d3df00153464906bc9bf32988a4a7bd4 \
+            --title 'NEXUS RE Studio — Legacy Tkinter Free 0.1.0 Alpha' \
+            --draft --prerelease \
+            --notes-file docs/LEGACY_PRERELEASE.md \
+            legacy/tkinter-alpha/packages/NEXUS-legacy-tkinter-0.1.0-alpha-linux.run \
+            legacy/tkinter-alpha/packages/SHA256SUMS.txt \
+            COPYRIGHT.txt LICENSE.txt SECURITY.md
