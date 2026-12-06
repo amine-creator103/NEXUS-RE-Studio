@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-re-studio"
+description = "NEXUS RE Studio - Professional Reverse Engineering and Binary Analysis Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+dynamic = ["version"]
+authors = [{ name = "Amine Elouali" }]
+license = { file = "LICENSE.txt" }
+keywords = ["reverse-engineering", "binary-analysis", "disassembly", "security"]
+dependencies = [
+    "capstone>=5.0.9,<6",
+    "lief>=1.0,<1.1",
+    "PySide6-Essentials>=6.12.1,<6.13",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9,<10", "pytest-qt>=4.5,<5", "ruff>=0.17,<0.18"]
+
+[project.gui-scripts]
+nexus-re-studio = "nexus.app.main:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "nexus.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nexus = ["resources/*.qss", "resources/*.json", "resources/icons/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+markers = [
+    "gui: tests that require a Qt platform (offscreen)",
+    "integration: cross-component integration tests",
+    "security: security and robustness tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "S", "T20", "RUF"]
+ignore = ["S101"]  # assert usage is expected in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S607", "T20", "E501"]
+"scripts/**" = ["T20", "S108"]
+# Qt signal naming follows camelCase by framework convention.
+"src/nexus/gui/**" = ["N815", "E501"]
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
