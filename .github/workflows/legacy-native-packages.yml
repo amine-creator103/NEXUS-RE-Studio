@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: legacy-native-packages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   native:
     strategy:
