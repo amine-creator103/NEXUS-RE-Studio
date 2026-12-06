@@ -1,0 +1,8 @@
+NEXUS RE Studio — End-user license outline (DRAFT; not an operative EULA)
+Copyright © 2026 Amine Elouali. All rights reserved.
+
+Distribution and use rights are governed by applicable law and any separate written authorization from the rights holder. This outline does not grant a new license. Third-party components retain their respective license terms.
+
+Intended terms for review: authorized use, edition and entitlement scope, redistribution restrictions consistent with third-party licenses, updates and support, privacy and external services, warranty and liability limitations subject to mandatory law, termination, governing law and dispute resolution.
+
+No final commercial terms, prices, support guarantees or governing jurisdiction have been approved. Obtain qualified legal review and owner approval before distributing an operative EULA.
