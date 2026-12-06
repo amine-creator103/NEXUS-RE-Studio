@@ -1,0 +1,13 @@
+test_elf (test_analyzer.AnalyzerTests.test_elf) ... ok
+test_json (test_analyzer.AnalyzerTests.test_json) ... ok
+test_malformed (test_analyzer.AnalyzerTests.test_malformed) ... ok
+test_pe (test_analyzer.AnalyzerTests.test_pe) ... ok
+test_real_elf_disassembly (test_analyzer.AnalyzerTests.test_real_elf_disassembly) ... ok
+test_run_read_only (test_analyzer.AnalyzerTests.test_run_read_only) ... ok
+test_zip_listing_no_extract (test_analyzer.AnalyzerTests.test_zip_listing_no_extract) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.058s
+
+OK
+GUI smoke test passed
