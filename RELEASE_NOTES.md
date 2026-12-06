@@ -1,13 +1,13 @@
-# NEXUS RE Studio Free 0.1.0 Alpha — draft release notes
+# NEXUS RE Studio — draft release notes
 
-Status: DRAFT / NOT VERIFIED FOR DISTRIBUTION.
+## Archived Tkinter Free 0.1.0 Alpha
 
-The supplied README describes a local desktop ELF and PE static analysis workbench with format identification, metadata, disassembly, strings, hex navigation and SQLite project storage. These capabilities have not been independently validated from the two supplied files.
+A separate legacy prototype is available under [legacy/tkinter-alpha](legacy/tkinter-alpha/). It has a rebuilt Linux user-level installer, a SHA-256 checksum and source code. Seven unit tests and a GUI smoke test passed on Linux with Python 3.13.5. The installer was tested in a temporary directory, including refusal to overwrite an existing destination. Windows/macOS and full security validation remain outstanding. No official GitHub Release has been published.
 
-## Release assets
-No installer from the current source tree was supplied. Linux, Windows and macOS package builds and runtime tests remain unverified. Professional Edition is not represented as released.
+## Current PySide6 Free 0.1.0 Alpha
 
-## Before publication
-Complete the source upload, verify actual version metadata, run all quality checks, audit licenses, build native packages, test installation and uninstallation, and generate SHA-256 checksums. Publish as a prerelease only after the appropriate gates pass.
+DRAFT / NOT VERIFIED FOR DISTRIBUTION. The supplied metadata describes an ELF/PE analysis workbench with disassembly, strings, hex navigation and SQLite project storage. The current source, tests and packages have not yet been supplied. No Professional Edition or current cross-platform installer has been published.
+
+Complete source upload, licensing and security review, native builds and runtime tests before publishing a current prerelease.
 
 Copyright © 2026 Amine Elouali. All rights reserved.
