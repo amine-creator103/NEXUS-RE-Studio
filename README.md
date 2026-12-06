@@ -23,3 +23,14 @@ Copyright © 2026 Amine Elouali. All rights reserved. Third-party components ret
 See [Copyright](COPYRIGHT.txt), [proprietary rights notice](LICENSE.txt), [Security policy](SECURITY.md), [dependency notices](THIRD_PARTY_NOTICES.txt), [draft release notes](RELEASE_NOTES.md) and [release checklist](RELEASE_CHECKLIST.md).
 
 Public repository visibility does not grant an open-source license. Full application source, CI, security and installer validation are required before production distribution. No official GitHub Release has been published.
+
+## Project development and maintenance
+
+- [Roadmap and quality gates](ROADMAP.md)
+- [Verified and planned capabilities](docs/CAPABILITIES.md)
+- [Changelog](CHANGELOG.md)
+- [Threat model](docs/THREAT_MODEL.md)
+- [Contribution policy](CONTRIBUTING.md)
+- [Draft privacy notice](PRIVACY_POLICY.md) and [draft EULA](EULA.txt)
+- [Repository protection and release steps](docs/REPOSITORY_ADMIN.md)
+- [Linux CI for archived prototype](.github/workflows/legacy-validation.yml) — newly added; check Actions for actual results. The current PySide6 CI remains a proposal until its source and tests are supplied.
