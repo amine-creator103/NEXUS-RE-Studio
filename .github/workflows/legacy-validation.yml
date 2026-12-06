@@ -1,0 +1,43 @@
+name: Legacy Alpha validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'legacy/tkinter-alpha/**'
+      - '.github/workflows/legacy-validation.yml'
+  pull_request:
+    paths:
+      - 'legacy/tkinter-alpha/**'
+      - '.github/workflows/legacy-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  legacy-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: legacy/tkinter-alpha
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Linux test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb xauth binutils
+      - name: Compile Python sources
+        run: /usr/bin/python3 -m compileall -q nexus tests launch.py
+      - name: Run unit tests
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+      - name: GUI smoke test
+        run: xvfb-run -a /usr/bin/python3 tests/gui_smoke.py
+        env:
+          PYTHONPATH: .
+      - name: Verify archived installer checksum
+        run: |
+          cd packages
+          sha256sum -c SHA256SUMS.txt
