@@ -8,8 +8,12 @@ This archive contains the earlier Tkinter desktop prototype for authorized local
 
 - Linux CI: [run 47622837259](https://github.com/amine-creator103/NEXUS-RE-Studio/actions/runs/47622837259), successful.
 - Validated source revision: 2b549da3d3df00153464906bc9bf32988a4a7bd4.
-- Native Windows/macOS packages, comprehensive security review, legal review and code signing remain outstanding.
+- Native Windows packages, comprehensive security review, legal review and code signing remain outstanding.
 - Native parsing and disassembly are not fully sandboxed. Use a VM for unknown inputs.
+
+## Target platforms
+
+Linux and Windows only.
 
 ## Assets
 
