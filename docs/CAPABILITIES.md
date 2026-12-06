@@ -13,6 +13,6 @@
 | Decompiler / graphs / database | Not implemented | Unverified |
 | AI / MCP / Pro licensing | Not implemented | Unverified |
 | Linux | Earlier unit, GUI and installer tests reported | Unverified |
-| Windows / macOS | Unverified | Unverified |
+| Windows | Unverified | Unverified |
 
 Source: archived README and TEST_REPORT.txt. This table is not a new test result. No production release or comprehensive security certification is claimed.
