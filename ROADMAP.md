@@ -13,7 +13,7 @@ The archived Tkinter prototype is not the current PySide6 product. This roadmap 
 | 4 | Optional AI and Ghidra/REA MCP | Verified APIs, opt-in external data transfer, timeout and failure tests |
 | 5 | Free and Professional editions, signed offline entitlements | Edition boundary tests, no private signing key in client |
 | 6 | GUI refinement and accessibility | Screenshots, end-to-end workflows, responsive layout |
-| 7 | Native Linux, Windows, macOS packaging | Actual artifacts, architecture and installation validation |
+| 7 | Native Linux and Windows packaging | Actual artifacts, architecture and installation validation |
 | 8 | Architecture, security and code review | Documented findings and regression fixes |
 | 9 | Comprehensive QA and measured performance | Reproducible results per platform and edition |
 | 10 | Release candidate review | Traceability and no unresolved release-blocking defects |
