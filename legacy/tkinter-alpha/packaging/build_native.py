@@ -72,43 +72,14 @@ def windows():
             raise RuntimeError("Uninstall did not remove executable")
     return "windows-x64"
 
-def macos():
-    arch = platform.machine()
-    if arch not in ("x86_64", "arm64"):
-        raise RuntimeError("Unexpected macOS architecture")
-    run(sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--noupx",
-        "--windowed", "--onedir", "--name", NAME, "--paths", ROOT,
-        "--target-arch", arch, "--osx-bundle-identifier", "com.amineelouali.nexus.legacy",
-        ROOT / "packaging/native_entry.py")
-    app = DIST / (NAME + ".app")
-    executable = app / "Contents/MacOS" / NAME
-    run("lipo", "-verify_arch", arch, executable)
-    run("codesign", "--verify", "--deep", "--strict", app)
-    smoke(executable)
-    prefix = ASSETS / ("NEXUS-legacy-0.1.0-alpha-macos-" + arch)
-    with tempfile.TemporaryDirectory() as temp:
-        stage = Path(temp) / "NEXUS-Legacy"
-        stage.mkdir()
-        run("ditto", app, stage / app.name)
-        notices(stage / "notices")
-        run("ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", stage, str(prefix) + ".zip")
-        run("hdiutil", "create", "-volname", "NEXUS Legacy Alpha", "-srcfolder", stage,
-            "-format", "UDZO", str(prefix) + ".dmg")
-        run("hdiutil", "verify", str(prefix) + ".dmg")
-        run("pkgbuild", "--component", app, "--install-location", "/Applications",
-            "--identifier", "com.amineelouali.nexus.legacy", "--version", "0.1.0",
-            str(prefix) + ".pkg")
-        run("pkgutil", "--expand", str(prefix) + ".pkg", Path(temp) / "expanded")
-    return "macos-" + arch
 
 def main():
+    if platform.system() != "Windows":
+        raise RuntimeError("Native Windows runner required")
     ASSETS.mkdir(exist_ok=False)
-    system = platform.system()
-    suffix = windows() if system == "Windows" else macos() if system == "Darwin" else None
-    if suffix is None:
-        raise RuntimeError("Native Windows or macOS runner required")
+    suffix = windows()
     assets = sorted(p for p in ASSETS.iterdir() if p.is_file())
-    expected = 2 if system == "Windows" else 3
+    expected = 2
     if len(assets) != expected or any(p.stat().st_size == 0 for p in assets):
         raise RuntimeError("Missing native packages")
     manifest = ASSETS / ("SHA256SUMS-" + suffix + ".txt")
