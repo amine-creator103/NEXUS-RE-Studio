@@ -1,4 +1,4 @@
-name: Legacy Windows and macOS packages
+name: Legacy Windows packages
 on:
   workflow_dispatch:
   push:
@@ -19,12 +19,6 @@ jobs:
         include:
           - os: windows-2025
             arch: windows-x64
-            python_arch: x64
-          - os: macos-15
-            arch: macos-arm64
-            python_arch: arm64
-          - os: macos-15-intel
-            arch: macos-x86_64
             python_arch: x64
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -77,10 +71,8 @@ jobs:
         run: |
           set -euo pipefail
           cd assets
-          for suffix in windows-x64 macos-arm64 macos-x86_64; do
-            sha256sum -c "SHA256SUMS-$suffix.txt"
-          done
-          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 14
+          sha256sum -c SHA256SUMS-windows-x64.txt
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 4
           tag=v0.1.0-alpha-legacy
           test "$(gh release view "$tag" --repo "$GH_REPO" --json isDraft,isPrerelease --jq '.isDraft and .isPrerelease')" = true
           for asset in *; do
