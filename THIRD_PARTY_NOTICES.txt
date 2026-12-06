@@ -1,0 +1,10 @@
+NEXUS RE Studio — dependency inventory (incomplete)
+
+Declared runtime dependencies in the supplied pyproject.toml:
+- Capstone: >=5.0.9,<6
+- LIEF: >=1.0,<1.1
+- PySide6-Essentials: >=6.12.1,<6.13
+
+Declared test dependencies: pytest, pytest-qt and Ruff.
+
+Exact installed versions, transitive dependencies, copyright notices and redistribution obligations must be verified against actual installed distributions and bundled artifacts. This inventory is not a substitute for required license texts. Do not redistribute a commercial package until the dependency review and required notices are complete.
