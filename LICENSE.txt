@@ -1,0 +1,6 @@
+NEXUS RE Studio — Proprietary rights notice (draft)
+Copyright © 2026 Amine Elouali. All rights reserved.
+
+No license to reproduce, modify, distribute, sublicense, sell, or otherwise exploit proprietary components is granted by this repository notice, except as separately authorized in writing or permitted by applicable law (including applicable GitHub terms). Third-party components are governed by their respective licenses; nothing here restricts rights granted under those licenses.
+
+This draft does not constitute a complete end-user license for either edition. Owner approval and qualified legal review are required before commercial distribution.
