@@ -1,0 +1,3 @@
+# Archived Linux installer
+
+This self-contained text `.run` installs the archived Tkinter prototype, not the current PySide6 application. Download the raw installer and SHA256SUMS.txt, verify with `sha256sum -c SHA256SUMS.txt`, then use `bash NEXUS-legacy-tkinter-0.1.0-alpha-linux.run`. Python 3.10+ with Tkinter is required; GNU or LLVM objdump is optional. No root privileges required for the default user directory. The installer was rebuilt from the copyright-updated source and tested in a temporary Linux directory with Python 3.13.5: exact payload comparison, refusal to overwrite an existing destination, seven unit tests and a GUI smoke test via Xvfb passed. No full security audit or Windows/macOS validation. This is not a GitHub Release or production package.
